@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday!</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3,#ffb199);
+    overflow:hidden;
+    padding:20px;
+}
+
+.container{
+    text-align:center;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(12px);
+    padding:35px 25px;
+    border-radius:25px;
+    color:white;
+    max-width:500px;
+    width:100%;
+    box-shadow:0 8px 30px rgba(0,0,0,0.2);
+    animation:fadeIn 1.2s ease;
+}
+
+h1{
+    font-size:2.5rem;
+    margin-bottom:15px;
+    animation:bounce 2s infinite;
+}
+
+.message{
+    font-size:1.1rem;
+    line-height:1.7;
+    margin-bottom:20px;
+}
+
+.cake{
+    font-size:5rem;
+    animation:float 3s ease-in-out infinite;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:12px 25px;
+    border:none;
+    border-radius:50px;
+    background:white;
+    color:#ff4f81;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-12px);}
+}
+
+@keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-8px);}
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    pointer-events:none;
+}
+
+@media (max-width:600px){
+    h1{
+        font-size:2rem;
+    }
+
+    .message{
+        font-size:1rem;
+    }
+
+    .cake{
+        font-size:4rem;
+    }
+}
+</style>
+</head>
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="container">
+    <div class="cake">🎂</div>
+
+    <h1>Happy Birthday!</h1>
+
+    <p class="message">
+        Wishing you a day filled with happiness, laughter,
+        amazing memories, and all the things you love.
+        May this year bring you endless success, joy,
+        and beautiful moments. 🎉✨
+    </p>
+
+    <button class="btn" onclick="celebrate()">
+        🎊 Celebrate!
+    </button>
+</div>
+
+<script>
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const pieces = [];
+
+function randomColor() {
+    const colors = [
+        "#ff4d6d",
+        "#ffd60a",
+        "#06d6a0",
+        "#118ab2",
+        "#8338ec",
+        "#ff9f1c"
+    ];
+    return colors[Math.floor(Math.random() * colors.length)];
+}
+
+function createConfetti() {
+    for (let i = 0; i < 200; i++) {
+        pieces.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height - canvas.height,
+            size: Math.random() * 8 + 4,
+            speed: Math.random() * 3 + 2,
+            color: randomColor(),
+            rotation: Math.random() * 360
+        });
+    }
+}
+
+function drawConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    pieces.forEach((p) => {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rotation * Math.PI / 180);
+
+        ctx.fillStyle = p.color;
+        ctx.fillRect(
+            -p.size / 2,
+            -p.size / 2,
+            p.size,
+            p.size
+        );
+
+        ctx.restore();
+
+        p.y += p.speed;
+        p.rotation += 2;
+
+        if (p.y > canvas.height + 20) {
+            p.y = -20;
+            p.x = Math.random() * canvas.width;
+        }
+    });
+
+    requestAnimationFrame(drawConfetti);
+}
+
+function celebrate() {
+    pieces.length = 0;
+    createConfetti();
+}
+
+createConfetti();
+drawConfetti();
+
+window.addEventListener("resize", () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
